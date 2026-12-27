@@ -412,6 +412,13 @@ class UuidAsPrimaryKeyFindTest < TestCaseClass
     end
   end
 
+  test "should be findable by an uppercase UUID primary key" do
+    with_instance_of(model_class) do |record|
+      model_class.update_all(uuid_key: record.id.upcase)
+      assert model_class.friendly.find record.id.upcase
+    end
+  end
+
   test "should handle a string that simply contains a UUID correctly" do
     with_instance_of(model_class) do |record|
       assert_raises(ActiveRecord::RecordNotFound) do
